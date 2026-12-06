@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { MENU_API } from "../common/constant";
+import { RESTAURANT_API } from "../common/constant";
 
 const useRestaurantMenu = (resId) => {
     const [resInfo, setResInfo] = useState(null);
@@ -13,27 +13,16 @@ const useRestaurantMenu = (resId) => {
             setError(null);
 
             try {
-                const response = await fetch(MENU_API + resId, {
+                const response = await fetch(`${RESTAURANT_API}/detail/${encodeURIComponent(resId)}`, {
                     signal: controller.signal,
                 });
-                const responseText = await response.text();
+                const json = await response.json();
 
-                if (!response.ok) {
-                    throw new Error(`Menu request failed with status ${response.status}.`);
+                if (!response.ok || json.error || !json.restaurant) {
+                    throw new Error(json.message || `Menu request failed with status ${response.status}.`);
                 }
 
-                let json;
-                try {
-                    json = JSON.parse(responseText);
-                } catch {
-                    throw new Error("The menu service returned an empty or invalid response.");
-                }
-
-                if (!json?.data) {
-                    throw new Error("The menu service did not return restaurant data.");
-                }
-
-                setResInfo(json.data);
+                setResInfo(json.restaurant);
             } catch (fetchError) {
                 if (!controller.signal.aborted) {
                     setError(fetchError instanceof Error ? fetchError.message : "An unexpected error occurred.");

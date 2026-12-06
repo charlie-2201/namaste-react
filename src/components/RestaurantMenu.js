@@ -18,23 +18,29 @@ const RestaurantMenu = () => {
 
     if (!resInfo) return <Shimmer />;
 
-    const restaurantInfo = resInfo?.cards?.[2]?.card?.card?.info;
-    const categories = resInfo?.cards?.[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards
-        ?.filter((card) => card.card?.card?.["@type"] === "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory");
+    const menus = resInfo.menus;
+    const categories = Array.isArray(menus?.foods) && Array.isArray(menus?.drinks)
+        ? [
+            { title: "Foods", items: menus.foods },
+            { title: "Drinks", items: menus.drinks },
+        ].filter((category) => category.items.length > 0)
+        : null;
 
-    if (!restaurantInfo || !Array.isArray(categories)) {
+    if (!resInfo.name || !Array.isArray(resInfo.categories) || !Array.isArray(categories)) {
         return <p role="alert">The restaurant menu response is missing expected data.</p>;
     }
 
-    const { name, cuisines, costForTwoMessage } = restaurantInfo;
     return (
         <div className="text-center">
-            <h1 className="font-bold my-6 text-2xl">{name}</h1>
-            <p className="font-bold text-lg">{cuisines.join(", ")} - {costForTwoMessage}</p>
+            <h1 className="font-bold my-6 text-2xl">{resInfo.name}</h1>
+            <p className="font-bold text-lg">
+                {resInfo.categories.map((category) => category.name).join(", ")} · {resInfo.city} · {resInfo.rating} Stars
+            </p>
+            <p className="mx-auto max-w-2xl">{resInfo.description}</p>
             {categories.map((category, index) => (
                 <RestaurantCategory
-                    key={category.card.card.title}
-                    data={category?.card?.card}
+                    key={category.title}
+                    data={category}
                     showItems={index === showIndex}
                     setShowIndex={() => setShowIndex(index)}
                     hideItems={(hide) => setShowIndex(hide)}

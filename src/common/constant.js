@@ -1,8 +1,7 @@
+export const RESTAURANT_API = "https://restaurant-api.dicoding.dev";
+export const RESTAURANT_IMAGE_URL = `${RESTAURANT_API}/images/medium/`;
 export const CDN_URL =
     "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/";
 
 export const LOGO_URL =
     "https://images-platform.99static.com/A_Ax0GQuo_NHI0Y7XZHmFtGfBDY=/0x0:1000x1000/500x500/top/smart/99designs-contests-attachments/126/126252/attachment_126252018";
-
-export const MENU_API =
-    "/swiggy/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=12.9352403&lng=77.624532&restaurantId="
