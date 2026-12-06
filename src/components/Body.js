@@ -70,7 +70,7 @@ const Body = () => {
             <div className="flex flex-wrap">
                 {
                     filteredRestaurant.map((restaurant) => (
-                        <Link key={restaurant.info.id} to={"restaurants/" + restaurant.info.id}>
+                        <Link key={restaurant.info.id} to={"/restaurants/" + restaurant.info.id}>
                             {restaurant.info.isOpen ? <RestaurantCardOpened resData={restaurant}/> : <RestaurantCardClosed resData={restaurant} />}
                         </Link>
                     ))
