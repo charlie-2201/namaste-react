@@ -2,6 +2,9 @@
   command = "npm run build"
   publish = "dist"
 
+[functions]
+  directory = "netlify/functions"
+
 [[redirects]]
   from = "/swiggy/dapi/restaurants/*"
   to = "https://www.swiggy.com/dapi/restaurants/:splat"
@@ -9,7 +12,7 @@
 
 [[redirects]]
   from = "/swiggy/dapi/menu/*"
-  to = "https://www.swiggy.com/dapi/menu/:splat"
+  to = "/.netlify/functions/restaurant-menu"
   status = 200
 
 [[redirects]]
