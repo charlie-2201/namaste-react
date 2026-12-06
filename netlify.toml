@@ -1,0 +1,18 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/swiggy/dapi/restaurants/*"
+  to = "https://www.swiggy.com/dapi/restaurants/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/swiggy/dapi/menu/*"
+  to = "https://www.swiggy.com/dapi/menu/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
